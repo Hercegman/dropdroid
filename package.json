@@ -1,0 +1,14 @@
+{
+  "name": "dropdroid",
+  "version": "0.1.0",
+  "description": "An Android emulator in your browser: drop an APK on the page and it installs and opens.",
+  "license": "MIT",
+  "private": true,
+  "bin": { "dropdroid": "./dropdroid" },
+  "scripts": {
+    "setup": "./setup.sh",
+    "start": "./dropdroid",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

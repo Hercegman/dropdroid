@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Starts dropdroid. Usage: ./dropdroid [--no-open] [--no-accel]
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+DD_HOME="${DROPDROID_HOME:-$HOME/.dropdroid}"
+
+command -v node >/dev/null || { echo "Node.js 18 or newer is required (https://nodejs.org)."; exit 1; }
+
+if [ ! -x "$DD_HOME/sdk/emulator/emulator" ] || [ ! -f "$DD_HOME/avd/dropdroid.avd/config.ini" ]; then
+  echo "First run: setting things up (downloads about 2 GB)."
+  "$HERE/setup.sh"
+fi
+
+# Hardware acceleration needs read/write access to /dev/kvm.
+if [[ " $* " != *" --no-accel "* ]] && { [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; }; then
+  if [ ! -e /dev/kvm ]; then
+    echo "/dev/kvm does not exist, so the emulator cannot use hardware acceleration."
+    echo "Enable virtualization, or run './dropdroid --no-accel' (extremely slow)."
+    exit 1
+  fi
+  if id -nG "$USER" | tr ' ' '\n' | grep -qx kvm; then
+    # Group membership was added after this login session began; sg applies it now.
+    exec sg kvm -c "$(printf '%q ' node "$HERE/server.js" "$@")"
+  fi
+  echo "Your user is not allowed to use /dev/kvm yet. Run this once, then start dropdroid again:"
+  echo
+  echo "    sudo usermod -aG kvm $USER"
+  echo
+  echo "(Or run './dropdroid --no-accel' to try without acceleration; it is extremely slow.)"
+  exit 1
+fi
+
+exec node "$HERE/server.js" "$@"

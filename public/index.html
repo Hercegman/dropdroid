@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dropdroid</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="stage">
+      <div class="phone">
+        <div class="screen" id="screen">
+          <canvas id="display" width="720" height="1600" tabindex="0" aria-label="Android screen"></canvas>
+          <div class="veil" id="veil">
+            <div class="spinner" id="spinner"></div>
+            <p id="veil-text">Connecting…</p>
+          </div>
+        </div>
+        <nav class="keys" aria-label="Device buttons">
+          <button data-key="KEYCODE_BACK" title="Back (Esc)">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button data-key="KEYCODE_HOME" title="Home">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg>
+          </button>
+          <button data-key="KEYCODE_APP_SWITCH" title="Recent apps">
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+        </nav>
+      </div>
+      <div class="side-keys" aria-label="Hardware buttons">
+        <button data-key="KEYCODE_POWER" title="Power">
+          <svg viewBox="0 0 24 24"><path d="M12 4v8M7.5 7a7 7 0 1 0 9 0"/></svg>
+        </button>
+        <button data-key="KEYCODE_VOLUME_UP" title="Volume up">
+          <svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>
+        </button>
+        <button data-key="KEYCODE_VOLUME_DOWN" title="Volume down">
+          <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
+        </button>
+        <a class="button" href="/api/screenshot" download title="Save a screenshot">
+          <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><circle cx="12" cy="13" r="3"/><path d="M9 7l1.5-2h3L15 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <header>
+        <h1>dropdroid</h1>
+        <span class="status" id="status"><i></i><b id="status-text">Connecting</b></span>
+      </header>
+
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="picker" multiple hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.500-4.500M5 19h14"/></svg>
+        <strong>Drop an APK anywhere</strong>
+        <span>It gets installed and opened. Also takes .xapk / .apks bundles; any other file lands in Downloads.</span>
+      </label>
+
+      <section>
+        <h2>Installed apps</h2>
+        <ul class="apps" id="apps"></ul>
+        <p class="empty" id="apps-empty">Nothing installed yet.</p>
+      </section>
+
+      <section class="grow">
+        <h2>Activity</h2>
+        <ol class="log" id="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div class="drop-overlay" id="drop-overlay">
+    <div>
+      <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.500-4.500M5 19h14"/></svg>
+      <p>Drop to install</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
