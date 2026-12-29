@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="96" alt="dropdroid logo"></p>
+
 # dropdroid
 
 An Android emulator you use from your browser. Drag an APK onto the page and it
@@ -35,6 +37,16 @@ After that, `./dropdroid` boots the emulator and opens <http://localhost:7070>.
 On WSL2 the page opens in your Windows browser, so you can drag APKs straight
 from Explorer. Press `Ctrl+C` in the terminal to shut the emulator down.
 
+### Desktop shortcut (WSL2)
+
+```bash
+./scripts/install-shortcut.sh
+```
+
+puts a **dropdroid** icon on the Windows desktop. Double-click it to start the
+emulator and open the page; close its terminal window (or press `Ctrl+C`) to
+shut the emulator down.
+
 ### KVM permission
 
 The emulator needs access to `/dev/kvm`. If dropdroid says your user is not
@@ -44,7 +56,8 @@ allowed to use it, run this once:
 sudo usermod -aG kvm $USER
 ```
 
-No logout is needed; `./dropdroid` picks up the new group by itself.
+`./dropdroid` also offers to run it for you. No logout is needed; the new
+group is picked up right away.
 
 ## Options
 

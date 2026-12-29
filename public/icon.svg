@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#12161c"/><rect x="10" y="4" width="12" height="24" rx="3" fill="none" stroke="#5fd38d" stroke-width="2"/><path d="M16 10v8m-3-3l3 3 3-3" fill="none" stroke="#5fd38d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2430"/>
+      <stop offset="1" stop-color="#0b0e12"/>
+    </linearGradient>
+    <linearGradient id="green" gradientUnits="userSpaceOnUse" x1="74" y1="30" x2="182" y2="226">
+      <stop offset="0" stop-color="#8af0b3"/>
+      <stop offset="1" stop-color="#35b56a"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
+  <rect x="74" y="30" width="108" height="196" rx="26" fill="#0b0e12" stroke="url(#green)" stroke-width="14"/>
+  <g fill="none" stroke="url(#green)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 72v78"/>
+    <path d="M100 124l28 28 28-28"/>
+    <path d="M104 188h48"/>
+  </g>
+</svg>

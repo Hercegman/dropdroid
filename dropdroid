@@ -5,6 +5,12 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 DD_HOME="${DROPDROID_HOME:-$HOME/.dropdroid}"
 
+# Started from a desktop shortcut there is no interactive shell, so nvm's node
+# is not on PATH yet.
+if ! command -v node >/dev/null && [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
+  # shellcheck disable=SC1091
+  . "${NVM_DIR:-$HOME/.nvm}/nvm.sh" >/dev/null 2>&1 || true
+fi
 command -v node >/dev/null || { echo "Node.js 18 or newer is required (https://nodejs.org)."; exit 1; }
 
 if [ ! -x "$DD_HOME/sdk/emulator/emulator" ] || [ ! -f "$DD_HOME/avd/dropdroid.avd/config.ini" ]; then
@@ -23,7 +29,14 @@ if [[ " $* " != *" --no-accel "* ]] && { [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ];
     # Group membership was added after this login session began; sg applies it now.
     exec sg kvm -c "$(printf '%q ' node "$HERE/server.js" "$@")"
   fi
-  echo "Your user is not allowed to use /dev/kvm yet. Run this once, then start dropdroid again:"
+  echo "Your user is not allowed to use /dev/kvm yet, and the emulator needs it to run at full speed."
+  if [ -t 0 ] && command -v sudo >/dev/null; then
+    read -rp "Add $USER to the kvm group now? This runs 'sudo usermod -aG kvm $USER' and asks for your password. [Y/n] " answer
+    if [[ ! "$answer" =~ ^[Nn] ]] && sudo usermod -aG kvm "$USER"; then
+      exec sg kvm -c "$(printf '%q ' node "$HERE/server.js" "$@")"
+    fi
+  fi
+  echo "Run this once, then start dropdroid again:"
   echo
   echo "    sudo usermod -aG kvm $USER"
   echo
